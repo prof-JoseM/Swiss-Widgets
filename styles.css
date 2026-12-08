@@ -1,0 +1,176 @@
+:root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+}
+
+input, textarea, select {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+/* Canvas Backgrounds / Themes */
+.bg-theme-minimal {
+    background-color: #f6f4ef;
+    background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+}
+
+.bg-theme-chalkboard {
+    background-color: #192b26;
+    background-image: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.06), transparent 60%),
+                      radial-gradient(circle at 80% 80%, rgba(0,0,0,0.25), transparent 60%);
+}
+
+.bg-theme-sunrise {
+    background: linear-gradient(135deg, #fff1eb 0%, #ffe0c8 50%, #ffd2b8 100%);
+}
+
+.bg-theme-forest {
+    background: linear-gradient(135deg, #e6f4ea 0%, #cde8d5 50%, #b7dec4 100%);
+}
+
+.bg-theme-ocean {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #a5d8ff 100%);
+}
+
+.bg-theme-lavender {
+    background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #ddd6fe 100%);
+}
+
+.bg-theme-custom {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Widget Card */
+.widget-card {
+    position: absolute;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.96);
+    box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease;
+    touch-action: none;
+}
+
+.widget-card.dragging {
+    box-shadow: 0 22px 48px -8px rgba(15, 23, 42, 0.22);
+    opacity: 0.98;
+}
+
+.widget-header {
+    cursor: grab;
+    touch-action: none;
+}
+
+.widget-header:active {
+    cursor: grabbing;
+}
+
+/* Resize Handle */
+.resize-handle {
+    position: absolute;
+    right: 4px;
+    bottom: 4px;
+    width: 22px;
+    height: 22px;
+    cursor: nwse-resize;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 3px;
+    opacity: 0.45;
+    transition: opacity 0.15s;
+    touch-action: none;
+    z-index: 10;
+}
+
+.resize-handle:hover {
+    opacity: 0.95;
+}
+
+/* Subtle scrollbar inside widgets */
+.widget-scroll::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.widget-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.widget-scroll::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.3);
+    border-radius: 9999px;
+}
+
+/* Flash animation when timer ends */
+@keyframes timerFlash {
+    0%, 100% { box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.12); }
+    50% { box-shadow: 0 0 0 6px rgba(244, 63, 94, 0.55), 0 16px 36px rgba(244, 63, 94, 0.35); }
+}
+
+.timer-finished-flash {
+    animation: timerFlash 0.8s ease-in-out 4;
+}
+
+/* Overdue Hall Pass pulse animation */
+@keyframes overduePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.35); }
+    50% { box-shadow: 0 0 0 6px rgba(225, 29, 72, 0); }
+}
+
+.pass-overdue-pulse {
+    animation: overduePulse 1.6s ease-in-out infinite;
+}
+
+/* Dice animation */
+@keyframes diceShake {
+    0% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-12deg) scale(1.08); }
+    50% { transform: rotate(12deg) scale(0.95); }
+    75% { transform: rotate(-6deg) scale(1.04); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
+.dice-rolling {
+    animation: diceShake 0.35s ease-in-out;
+}
+
+/* Glassmorphism Dock & Topbar */
+.dock-glass {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 12px 36px -4px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(255, 255, 255, 0.7) inset;
+}
+
+.topbar-glass {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+}

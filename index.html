@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Classroom Board — Interactive Classroom Management</title>
+    <!-- Modern, highly legible fonts from a distance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="h-screen w-screen overflow-hidden relative bg-theme-minimal" id="app-body">
+
+    <!-- ================= MINIMALIST TOP BAR ================= -->
+    <header id="top-bar" class="topbar-glass fixed top-0 left-0 right-0 h-14 px-3 sm:px-5 flex items-center justify-between gap-2 z-[9000]">
+        <!-- Left: Clock & Date (única opción activa en la barra) -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/5 text-slate-700 text-xs font-semibold whitespace-nowrap shrink-0">
+                <i data-lucide="clock" class="w-3.5 h-3.5 text-orange-600"></i>
+                <span id="live-clock-text" class="font-display font-bold text-slate-900 tabular-nums">--:--</span>
+                <span class="text-slate-300">•</span>
+                <span id="live-date-text">Loading date...</span>
+            </div>
+
+            <!-- PLACEHOLDER: Insertar aquí input editable del nombre del tablero (#board-title-input) -->
+
+            <!-- PLACEHOLDER: Insertar aquí barra visible de pestañas de clases (#topbar-screen-tabs y botón New Class) -->
+        </div>
+
+        <!-- Right: Board controls (placeholders) -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- PLACEHOLDER: Insertar aquí selector/popover de pantallas y tableros (#popover-screens) -->
+
+            <!-- PLACEHOLDER: Insertar aquí botón Auto-arrange -->
+
+            <!-- PLACEHOLDER: Insertar aquí botón selector de fondo / tema (#btn-theme-picker) -->
+
+            <!-- PLACEHOLDER: Insertar aquí botón de pantalla completa (#icon-fullscreen) -->
+        </div>
+    </header>
+
+    <!-- ================= MAIN WIDGET CANVAS ================= -->
+    <main id="board-canvas" class="fixed inset-0 pt-14 pb-24 overflow-hidden">
+        <!-- Floating widgets are rendered here dynamically -->
+    </main>
+
+    <!-- ================= FLOATING BOTTOM DOCK ================= -->
+    <nav id="dock" class="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-[9000] max-w-[96vw]">
+        <div class="dock-glass rounded-full px-2.5 sm:px-3.5 py-2 flex items-center gap-1 sm:gap-1.5 overflow-x-auto widget-scroll">
+            <!-- Dock buttons generated dynamically -->
+            <div id="dock-buttons" class="flex items-center gap-1 sm:gap-1.5"></div>
+        </div>
+    </nav>
+
+    <!-- ================= MODAL: BACKGROUND / THEME PICKER ================= -->
+    <div id="theme-modal" onclick="if(event.target===this) closeThemeModal()" class="fixed inset-0 z-[9500] hidden items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-slate-900">Choose Board Background</h3>
+                <button onclick="closeThemeModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <div class="grid grid-cols-2 gap-3 mb-4">
+                    <button type="button" data-theme="minimal" onclick="setTheme('minimal')" class="theme-option text-left p-2 rounded-xl border-2 border-slate-200 hover:border-orange-500 transition">
+                        <div class="h-14 rounded-lg bg-theme-minimal border border-slate-200 mb-1.5"></div>
+                        <span class="text-xs font-semibold text-slate-700">Light Flint</span>
+                    </button>
+                    <button type="button" data-theme="chalkboard" onclick="setTheme('chalkboard')" class="theme-option text-left p-2 rounded-xl border-2 border-slate-200 hover:border-orange-500 transition">
+                        <div class="h-14 rounded-lg bg-theme-chalkboard mb-1.5"></div>
+                        <span class="text-xs font-semibold text-slate-700">Chalkboard</span>
+                    </button>
+                    <button type="button" data-theme="sunrise" onclick="setTheme('sunrise')" class="theme-option text-left p-2 rounded-xl border-2 border-slate-200 hover:border-orange-500 transition">
+                        <div class="h-14 rounded-lg bg-theme-sunrise mb-1.5"></div>
+                        <span class="text-xs font-semibold text-slate-700">Sunrise</span>
+                    </button>
+                    <button type="button" data-theme="forest" onclick="setTheme('forest')" class="theme-option text-left p-2 rounded-xl border-2 border-slate-200 hover:border-orange-500 transition">
+                        <div class="h-14 rounded-lg bg-theme-forest mb-1.5"></div>
+                        <span class="text-xs font-semibold text-slate-700">Forest</span>
+                    </button>
+                    <button type="button" data-theme="ocean" onclick="setTheme('ocean')" class="theme-option text-left p-2 rounded-xl border-2 border-slate-200 hover:border-orange-500 transition">
+                        <div class="h-14 rounded-lg bg-theme-ocean mb-1.5"></div>
+                        <span class="text-xs font-semibold text-slate-700">Ocean</span>
+                    </button>
+                    <button type="button" data-theme="lavender" onclick="setTheme('lavender')" class="theme-option text-left p-2 rounded-xl border-2 border-slate-200 hover:border-orange-500 transition">
+                        <div class="h-14 rounded-lg bg-theme-lavender mb-1.5"></div>
+                        <span class="text-xs font-semibold text-slate-700">Lavender</span>
+                    </button>
+                </div>
+
+                <label class="w-full py-2.5 px-4 rounded-xl border-2 border-dashed border-slate-300 hover:border-orange-500 bg-slate-50 hover:bg-orange-50/40 text-slate-700 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors">
+                    <i data-lucide="image-plus" class="w-4 h-4 text-orange-600"></i>
+                    <span>Upload custom background image</span>
+                    <input id="input-bg-upload" type="file" accept="image/*" onchange="handleUploadBg(event)" class="hidden">
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: EDIT STUDENT LIST ================= -->
+    <div id="modal-students" onclick="if(event.target===this) closeStudentsModal()" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-[9500] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-slate-900">Class Student List</h3>
+                <button onclick="closeStudentsModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-5">
+                <p class="text-xs text-slate-500 mb-2">Type or paste one name per line. This list is shared between the Random Picker, Team Generator, and Hall Pass Monitor for this class screen.</p>
+                <textarea id="students-textarea" rows="10" class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500 resize-none" placeholder="Sophia Martinez&#10;Liam Carter&#10;..."></textarea>
+                <div class="mt-4 flex justify-end gap-2">
+                    <button onclick="closeStudentsModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button onclick="saveStudentsList()" class="px-5 py-2 rounded-xl text-sm font-semibold bg-orange-600 hover:bg-orange-700 text-white">Save List</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL: NEW CLASS SCREEN ================= -->
+    <div id="modal-new-screen" onclick="if(event.target===this) closeNewScreenModal()" class="fixed inset-0 bg-slate-900/45 backdrop-blur-sm z-[9500] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="font-display font-bold text-base text-slate-900">New Class Screen</h3>
+                <button onclick="closeNewScreenModal()" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="submitNewScreen(event)" class="p-5">
+                <label class="block text-xs font-semibold text-slate-600 mb-1.5">Class / Board Name</label>
+                <input id="new-screen-name-input" type="text" required placeholder="e.g., 2nd Grade, 3rd Grade Math..." class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+                <p class="text-[11px] text-slate-400 mt-2">Each screen keeps its own widgets, student list, hall passes, and background.</p>
+                <div class="mt-4 flex justify-end gap-2">
+                    <button type="button" onclick="closeNewScreenModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl text-sm font-semibold bg-orange-600 hover:bg-orange-700 text-white">Create Screen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed top-16 right-4 z-[9600] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- External JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
